@@ -24,6 +24,7 @@
         <ContentFilter VisibleName="Content Filter" order="45" url="/ui/jkufw/parental" cssClass="fa fa-child fa-fw" />
         <Antivirus VisibleName="Antivirus &amp; Sandbox" order="46" url="/ui/jkufw/antivirus" cssClass="fa fa-shield fa-fw" />
         <WAF VisibleName="Web Protection (WAF)" order="46" url="/ui/jkufw/waf" cssClass="fa fa-shield fa-fw" />
+        <AppControl VisibleName="Application Control" order="46" url="/ui/jkufw/appcontrol" cssClass="fa fa-th-large fa-fw" />
     </Firewall>
     <System>
         <Settings>

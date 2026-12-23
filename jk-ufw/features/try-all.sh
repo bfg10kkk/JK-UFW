@@ -17,7 +17,7 @@ REPO="https://raw.githubusercontent.com/bfg10kkk/JK-UFW"
 BRANCH="${1:-stable/26.7}"
 SRC="$BRANCH"
 [ "$BRANCH" = "--remove" ] && SRC="${2:-stable/26.7}"
-FEATURES="ids devices vpn geoblock parental notify guest setup topology system sdwan av waf mail"
+FEATURES="ids devices vpn geoblock parental notify guest setup topology system sdwan av waf mail appcontrol"
 
 TMP=$(mktemp -d /tmp/jkufw-all.XXXXXX)
 trap 'rm -rf "$TMP"' EXIT
@@ -54,6 +54,7 @@ echo "  Network topology             /ui/jkufw/topology"
 echo "  VPN remote access            /ui/wireguard/remote"
 echo "  Country blocking             /ui/firewall/geoblock"
 echo "  Content filter               /ui/jkufw/parental"
+echo "  Application control          /ui/jkufw/appcontrol"
 echo "  Telegram notifications       /ui/jkufw/notify"
 echo "  Guest network                /ui/captiveportal/guest"
 echo "  Setup wizard                 /ui/core/initial_setup"

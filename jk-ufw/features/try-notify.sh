@@ -34,8 +34,19 @@ reload() {
 }
 
 if [ "$BRANCH" = "--remove" ]; then
-    for f in $FILES; do rm -f "/usr/local/$f"; done
-    rm -rf /usr/local/opnsense/scripts/jkufw /var/db/jkufw
+    # cron hook, configd actions and ACL are shared with application control and the other jk-ufw pages
+    SHARED="etc/inc/plugins.inc.d/jkufw.inc opnsense/service/conf/actions.d/actions_jkufw.conf"
+    ACL=opnsense/mvc/app/models/OPNsense/JkUfw/ACL/ACL.xml
+    for f in $FILES; do
+        case " $SHARED $ACL " in *" $f "*) continue ;; esac
+        rm -f "/usr/local/$f"
+    done
+    if [ ! -f /usr/local/opnsense/scripts/jkufw/appcontrol.py ]; then
+        for f in $SHARED; do rm -f "/usr/local/$f"; done
+    fi
+    # only our own state: /var/db/jkufw also holds the antivirus quarantine and history
+    rm -f /var/db/jkufw/notify.json
+    rmdir /usr/local/opnsense/scripts/jkufw /var/db/jkufw 2>/dev/null || true
     if [ -f "/usr/local/$MENU" ] && grep -q '/ui/jkufw/notify' "/usr/local/$MENU" && ! grep -q '/ui/ids/threats' "/usr/local/$MENU"; then
         rm -f "/usr/local/$MENU"
     fi

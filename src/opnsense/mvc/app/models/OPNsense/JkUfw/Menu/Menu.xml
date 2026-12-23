@@ -4,12 +4,15 @@
         <IDS>
             <Threats VisibleName="Threat Management" order="5" url="/ui/ids/threats" />
         </IDS>
+        <MailProtection VisibleName="Mail Protection" order="5" url="/ui/jkufw/mail" cssClass="fa fa-envelope fa-fw" />
         <CaptivePortal>
             <Guest VisibleName="Guest Network" order="5" url="/ui/captiveportal/guest" />
         </CaptivePortal>
     </Services>
     <Lobby>
         <Devices VisibleName="Devices" order="1" url="/ui/jkufw/devices" cssClass="fa fa-laptop fa-fw" />
+        <Topology VisibleName="Topology" order="2" url="/ui/jkufw/topology" cssClass="fa fa-sitemap fa-fw" />
+        <SDWAN VisibleName="SD-WAN" order="3" url="/ui/jkufw/sdwan" cssClass="fa fa-random fa-fw" />
     </Lobby>
     <VPN>
         <WireGuard>
@@ -17,8 +20,12 @@
         </WireGuard>
     </VPN>
     <Firewall>
+        <AttackProtection VisibleName="Attack Protection" order="4" url="/ui/jkufw/ddos" cssClass="fa fa-shield fa-fw" />
         <Geoblock VisibleName="Country Blocking" order="5" url="/ui/firewall/geoblock" cssClass="fa fa-globe fa-fw" />
         <ContentFilter VisibleName="Content Filter" order="45" url="/ui/jkufw/parental" cssClass="fa fa-child fa-fw" />
+        <Antivirus VisibleName="Antivirus &amp; Sandbox" order="46" url="/ui/jkufw/antivirus" cssClass="fa fa-shield fa-fw" />
+        <WAF VisibleName="Web Protection (WAF)" order="46" url="/ui/jkufw/waf" cssClass="fa fa-shield fa-fw" />
+        <AppControl VisibleName="Application Control" order="46" url="/ui/jkufw/appcontrol" cssClass="fa fa-th-large fa-fw" />
     </Firewall>
     <System>
         <Settings>

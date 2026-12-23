@@ -6,6 +6,12 @@
             <pattern>ui/jkufw/devices</pattern>
         </patterns>
     </page-jkufw-devices>
+    <page-jkufw-topology>
+        <name>Lobby: Topology</name>
+        <patterns>
+            <pattern>ui/jkufw/topology</pattern>
+        </patterns>
+    </page-jkufw-topology>
     <!-- jk-ufw additions, kept in their own file so upstream ACL changes merge cleanly -->
     <page-firewall-geoblock>
         <name>Firewall: Country Blocking</name>
@@ -26,6 +32,14 @@
         </patterns>
     </page-jkufw-parental>
     <!-- jk-ufw additions -->
+    <page-jkufw-appcontrol>
+        <name>Firewall: Application Control</name>
+        <patterns>
+            <pattern>ui/jkufw/appcontrol</pattern>
+            <pattern>api/jkufw/appcontrol/*</pattern>
+        </patterns>
+    </page-jkufw-appcontrol>
+    <!-- jk-ufw additions -->
     <page-jkufw-notify>
         <name>System: Settings: Notifications (Telegram)</name>
         <patterns>
@@ -33,4 +47,67 @@
             <pattern>api/jkufw/notify/*</pattern>
         </patterns>
     </page-jkufw-notify>
+    <!-- jk-ufw additions -->
+    <page-jkufw-sdwan>
+        <name>Lobby: SD-WAN</name>
+        <description>Several internet links: health checks, failover, load balancing and traffic routes</description>
+        <patterns>
+            <pattern>ui/jkufw/sdwan</pattern>
+            <pattern>api/jkufw/sdwan/*</pattern>
+        </patterns>
+    </page-jkufw-sdwan>
+    <!-- jk-ufw additions -->
+    <page-jkufw-antivirus>
+        <name>Firewall: Antivirus and Sandbox</name>
+        <description>Stream antivirus (web proxy + ICAP + ClamAV), files from traffic, sandbox; installs and configures os-clamav, os-c-icap, os-squid</description>
+        <patterns>
+            <pattern>ui/jkufw/antivirus</pattern>
+            <pattern>api/jkufw/antivirus/*</pattern>
+            <pattern>api/core/firmware/install/*</pattern>
+            <pattern>api/core/firmware/upgradestatus</pattern>
+            <pattern>api/clamav/service/*</pattern>
+            <pattern>api/cicap/service/*</pattern>
+            <pattern>api/proxy/service/*</pattern>
+        </patterns>
+    </page-jkufw-antivirus>
+    <!-- jk-ufw additions -->
+    <page-jkufw-waf>
+        <name>Firewall: Web Protection (WAF)</name>
+        <description>Protected websites behind the nginx plugin with NAXSI; installs os-nginx and reconfigures it</description>
+        <patterns>
+            <pattern>ui/jkufw/waf</pattern>
+            <pattern>api/jkufw/waf/*</pattern>
+            <pattern>api/nginx/service/reconfigure</pattern>
+            <pattern>api/core/firmware/install/os-nginx</pattern>
+            <pattern>api/core/firmware/upgradestatus</pattern>
+        </patterns>
+    </page-jkufw-waf>
+    <!-- jk-ufw additions -->
+    <page-jkufw-mail>
+        <name>Services: Mail Protection</name>
+        <description>Mail gateway: Postfix relay, rspamd antispam, ClamAV antivirus, Redis greylisting</description>
+        <patterns>
+            <pattern>ui/jkufw/mail</pattern>
+            <pattern>api/jkufw/mail/*</pattern>
+            <pattern>api/postfix/service/reconfigure</pattern>
+            <pattern>api/rspamd/service/reconfigure</pattern>
+            <pattern>api/clamav/service/reconfigure</pattern>
+            <pattern>api/clamav/service/freshclam</pattern>
+            <pattern>api/redis/service/reconfigure</pattern>
+            <pattern>api/core/firmware/install/os-postfix</pattern>
+            <pattern>api/core/firmware/install/os-rspamd</pattern>
+            <pattern>api/core/firmware/install/os-clamav</pattern>
+            <pattern>api/core/firmware/install/os-redis</pattern>
+            <pattern>api/core/firmware/upgradestatus</pattern>
+        </patterns>
+    </page-jkufw-mail>
+    <!-- jk-ufw additions -->
+    <page-jkufw-ddos>
+        <name>Firewall: Attack Protection</name>
+        <description>DDoS limits and block list, threat intelligence feeds, log export to a SIEM</description>
+        <patterns>
+            <pattern>ui/jkufw/ddos</pattern>
+            <pattern>api/jkufw/ddos/*</pattern>
+        </patterns>
+    </page-jkufw-ddos>
 </acl>

@@ -17,7 +17,7 @@ REPO="https://raw.githubusercontent.com/bfg10kkk/JK-UFW"
 BRANCH="${1:-stable/26.7}"
 SRC="$BRANCH"
 [ "$BRANCH" = "--remove" ] && SRC="${2:-stable/26.7}"
-FEATURES="ids devices vpn geoblock parental notify guest setup topology system sdwan av waf mail appcontrol"
+FEATURES="ids devices vpn geoblock parental notify guest setup topology system sdwan av waf mail appcontrol ddos"
 
 TMP=$(mktemp -d /tmp/jkufw-all.XXXXXX)
 trap 'rm -rf "$TMP"' EXIT
@@ -63,4 +63,5 @@ echo "  SD-WAN (several providers)   /ui/jkufw/sdwan"
 echo "  Antivirus & sandbox          /ui/jkufw/antivirus"
 echo "  Web protection (WAF)         /ui/jkufw/waf"
 echo "  Mail protection              /ui/jkufw/mail"
+echo "  Attack protection (DDoS)     /ui/jkufw/ddos"
 echo "Dashboard: + Add widget, the jk-ufw widgets are at the top of the list."

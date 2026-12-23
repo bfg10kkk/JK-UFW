@@ -101,4 +101,13 @@
             <pattern>api/core/firmware/upgradestatus</pattern>
         </patterns>
     </page-jkufw-mail>
+    <!-- jk-ufw additions -->
+    <page-jkufw-ddos>
+        <name>Firewall: Attack Protection</name>
+        <description>DDoS limits and block list, threat intelligence feeds, log export to a SIEM</description>
+        <patterns>
+            <pattern>ui/jkufw/ddos</pattern>
+            <pattern>api/jkufw/ddos/*</pattern>
+        </patterns>
+    </page-jkufw-ddos>
 </acl>

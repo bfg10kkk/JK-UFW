@@ -11,7 +11,7 @@
 - VPN: WireGuard, OpenVPN, IPsec.
 - DNS-резолвер с блок-листами, DHCP, NTP, captive portal, высокая доступность (CARP).
 - Дашборд из живых виджетов: обзор сети, интернет и шлюзы, защита, порты, система, трафик,
-  устройства, DNS, VPN, службы, а также виджеты функций jk-ufw (угрозы, устройства, страны, гости и другие).
+  устройства, DNS, VPN, службы, а также виджеты функций jk-ufw (угрозы, атаки, SD-WAN, устройства, страны, гости и другие).
 - Веб-интерфейс с API для всех настроек.
 
 | Меню | Панель редактирования | Вход |
@@ -20,50 +20,78 @@
 
 ## Функции jk-ufw
 
-Восемь собственных страниц поверх стандартных служб системы. Каждая настраивается на одном экране, а под капотом
-создаёт обычные правила и настройки, которые видны и в стандартных разделах. Подробности о каждой: разделы 7–14 в
-[jk-ufw/fork/FORK.md](jk-ufw/fork/FORK.md).
+Собственные страницы jk-ufw поверх стандартных служб системы. Каждая настраивается на одном экране, а под капотом
+создаёт обычные правила и настройки, которые видны и в стандартных разделах. Подробное описание каждой функции
+находится в [jk-ufw/fork/FORK.md](jk-ufw/fork/FORK.md).
 
-| Функция | Где в меню | Что делает |
-|---|---|---|
-| **Защита от угроз (IDS/IPS)** | Services › Intrusion Detection › Threat Management | Обнаружение или блокировка атак (Suricata), уровни защиты и категории угроз, журнал событий, виджет |
-| **Устройства в сети** | Lobby › Devices | Все клиенты сети с именем, производителем и скоростью, блокировка и ограничение скорости в один клик |
-| **VPN с QR-кодом** | VPN › WireGuard › Remote Access | Удалённый доступ через WireGuard: включается одной кнопкой, телефон подключается по QR-коду |
-| **Блокировка стран** | Firewall › Country Blocking | Выбор стран на карте мира, входящие, исходящие или оба направления (GeoIP) |
-| **Фильтр контента и родительский контроль** | Firewall › Content Filter | Блокировка рекламы, мошенников, 18+ и других категорий, расписание интернета для детских устройств |
-| **Уведомления в Telegram** | System › Settings › Notifications | Сообщения об угрозах, пропадании интернета и входах в веб-интерфейс ([настройка](jk-ufw/features/notify.md)) |
-| **Гостевая сеть** | Services › Captive Portal › Guest Network | Отдельная VLAN для гостей со своей страницей входа, изоляцией и ограничением скорости |
-| **Мастер первой настройки** | System › Wizard | Интернет, локальная сеть, пароль и защита за четыре шага |
+Функции, у которых в последней колонке стоит номер PR, проверены на работающем экране, но ещё не слиты в основную
+ветку `stable/26.7`. Их ставят из ветки PR (см. [ниже](#поставить-функцию-из-открытого-pr)). Остальные уже в основной
+ветке и ставятся одной командой `try-all.sh`.
 
-| Защита от угроз | Устройства | VPN |
-|---|---|---|
-| ![](jk-ufw/screenshots/features/threats.png) | ![](jk-ufw/screenshots/features/devices.png) | ![](jk-ufw/screenshots/features/vpn.png) |
+### Защита
 
-| Блокировка стран | Фильтр контента | Уведомления |
-|---|---|---|
-| ![](jk-ufw/screenshots/features/geoblock.png) | ![](jk-ufw/screenshots/features/parental.png) | ![](jk-ufw/screenshots/features/notify.png) |
-
-| Гостевая сеть | Страница входа для гостей | Мастер настройки |
-|---|---|---|
-| ![](jk-ufw/screenshots/features/guest.png) | ![](jk-ufw/screenshots/features/guest-login.png) | ![](jk-ufw/screenshots/features/setup.png) |
-
-### Скоро в основной ветке
-
-Эти функции уже работают на действующем экране, но пока ждут слияния в `stable/26.7`. Каждую можно поставить
-прямо из её ветки (см. «Поставить функцию из открытого PR» ниже).
-
-| Функция | Где в меню | Что делает | PR и скрипт |
+| Функция | Где в меню | Что делает | Где код |
 |---|---|---|---|
-| **Топология сети** | Lobby › Topology | Карта сети от интернета до каждого устройства: имя, IP, MAC, производитель, подробный анализ, поиск конфликтов адресов | [#10](https://github.com/bfg10kkk/JK-UFW/pull/10), `try-topology.sh` |
-| **Единый вид «Системы» и «Интерфейсов»** | все страницы System и Interfaces | Шапка с иконкой и пояснением, переключатель соседних страниц, карточки, вкладки-сегменты и закреплённая панель «Применить» | [#11](https://github.com/bfg10kkk/JK-UFW/pull/11), `try-system.sh` |
-| **SD-WAN** | Lobby › SD-WAN | Несколько провайдеров как один: проверка каждого канала, резерв или балансировка, маршруты для игр, звонков и устройств, виджет | [#12](https://github.com/bfg10kkk/JK-UFW/pull/12), `try-sdwan.sh` |
-| **Антивирус и песочница** | Firewall › Antivirus & Sandbox | Проверка веб-загрузок на лету (прокси + ClamAV), файлы из почты, FTP, SMB и HTTP через IDS, репутация хешей, песочница CAPEv2/Cuckoo/VirusTotal | [#13](https://github.com/bfg10kkk/JK-UFW/pull/13), `try-av.sh` |
-| **Защита сайтов (WAF)** | Firewall › Web Protection (WAF) | Проверка запросов к сайтам внутри сети: SQL-инъекции, XSS, обход каталогов, опасные загрузки, сканеры (nginx + NAXSI) | [#14](https://github.com/bfg10kkk/JK-UFW/pull/14), `try-waf.sh` |
-| **Защита почты** | Services › Mail Protection | Почтовый шлюз перед вашим сервером: антиспам, антивирус, опасные вложения, фишинг (Postfix + rspamd + ClamAV) | [#14](https://github.com/bfg10kkk/JK-UFW/pull/14), `try-mail.sh` |
-| **Контроль приложений** | Firewall › Application Control | Распознаёт около 60 приложений (Telegram, TikTok, YouTube, игры, торренты, VPN, ИИ) по имени сервера в TLS/QUIC и сигнатурам, блокирует выбранные. В фильтре контента: проверка HTTPS по имени сайта, блокировка DNS через HTTPS и QUIC | [#15](https://github.com/bfg10kkk/JK-UFW/pull/15), `try-appcontrol.sh` |
-| **Защита от атак** | Firewall › Attack Protection | Защита от DDoS (лимиты на адрес, чёрный список, SYN cookies, график атак), списки угроз (IoC), экспорт журналов в SIEM (CEF, JSON, syslog), виджет | [#16](https://github.com/bfg10kkk/JK-UFW/pull/16), `try-ddos.sh` |
+| **Защита от угроз (IDS/IPS)** | Services › Intrusion Detection › Threat Management | Обнаружение или блокировка атак (Suricata), уровни защиты и категории угроз, журнал событий, виджет | основная ветка, `try-ids.sh` |
+| **Защита от атак** | Firewall › Attack Protection | Защита от DDoS (лимиты на адрес, чёрный список, SYN cookies, график атак), списки угроз (IoC), экспорт журналов в SIEM (CEF, JSON, syslog), виджет | [PR #16](https://github.com/bfg10kkk/JK-UFW/pull/16), `try-ddos.sh` |
+| **Антивирус и песочница** | Firewall › Antivirus & Sandbox | Проверка веб-загрузок на лету (прокси + ClamAV), файлы из почты, FTP, SMB и HTTP через IDS, репутация хешей, песочница CAPEv2/Cuckoo/VirusTotal, блок-лист хешей | [PR #13](https://github.com/bfg10kkk/JK-UFW/pull/13), `try-av.sh` |
+| **Контроль приложений** | Firewall › Application Control | Распознаёт около 60 приложений (Telegram, TikTok, YouTube, игры, торренты, VPN, удалённый доступ, ИИ) по имени сервера в TLS/QUIC, протоколу и сигнатурам, блокирует выбранные и показывает, какое устройство чем пользуется. В фильтре контента добавляет проверку HTTPS по имени сайта и блокировку DNS через HTTPS и QUIC | [PR #15](https://github.com/bfg10kkk/JK-UFW/pull/15), `try-appcontrol.sh` |
+| **Фильтр контента и родительский контроль** | Firewall › Content Filter | Блокировка рекламы, мошенников, 18+ и других категорий, расписание интернета для детских устройств | основная ветка, `try-parental.sh` |
+| **Блокировка стран** | Firewall › Country Blocking | Выбор стран на карте мира, входящие, исходящие или оба направления (GeoIP), виджет | основная ветка, `try-geoblock.sh` |
+| **Защита сайтов (WAF)** | Firewall › Web Protection (WAF) | Проверка запросов к сайтам внутри сети: SQL-инъекции, XSS, обход каталогов, опасные загрузки, сканеры (nginx + NAXSI) | [PR #14](https://github.com/bfg10kkk/JK-UFW/pull/14), `try-waf.sh` |
+| **Защита почты** | Services › Mail Protection | Почтовый шлюз перед вашим сервером: антиспам, антивирус, опасные вложения, фишинг (Postfix + rspamd + ClamAV) | [PR #14](https://github.com/bfg10kkk/JK-UFW/pull/14), `try-mail.sh` |
 
-Снимки экрана и подробные инструкции к каждой из них лежат в её PR и появятся здесь после слияния.
+### Сеть
+
+| Функция | Где в меню | Что делает | Где код |
+|---|---|---|---|
+| **Устройства в сети** | Lobby › Devices | Все клиенты сети с именем, производителем и скоростью, блокировка и ограничение скорости в один клик | основная ветка, `try-devices.sh` |
+| **Топология сети** | Lobby › Topology | Карта сети от интернета до каждого устройства: имя, IP, MAC, производитель, подробный анализ, поиск конфликтов адресов | [PR #10](https://github.com/bfg10kkk/JK-UFW/pull/10), `try-topology.sh` |
+| **SD-WAN** | Lobby › SD-WAN | Несколько провайдеров как один: проверка каждого канала, резерв или балансировка, маршруты для игр, звонков и устройств, виджет | [PR #12](https://github.com/bfg10kkk/JK-UFW/pull/12), `try-sdwan.sh` |
+| **VPN с QR-кодом** | VPN › WireGuard › Remote Access | Удалённый доступ через WireGuard: включается одной кнопкой, телефон подключается по QR-коду | основная ветка, `try-vpn.sh` |
+| **Гостевая сеть** | Services › Captive Portal › Guest Network | Отдельная VLAN для гостей со своей страницей входа, изоляцией и ограничением скорости | основная ветка, `try-guest.sh` |
+
+### Управление
+
+| Функция | Где в меню | Что делает | Где код |
+|---|---|---|---|
+| **Мастер первой настройки** | System › Wizard | Интернет, локальная сеть, пароль и защита за четыре шага | основная ветка, `try-setup.sh` |
+| **Уведомления в Telegram** | System › Settings › Notifications | Сообщения об угрозах, пропадании интернета и входах в веб-интерфейс ([настройка](jk-ufw/features/notify.md)) | основная ветка, `try-notify.sh` |
+| **Единый вид «Системы» и «Интерфейсов»** | все страницы System и Interfaces | Шапка с иконкой и пояснением, переключатель соседних страниц, карточки, вкладки-сегменты и закреплённая панель «Применить», как на страницах jk-ufw | [PR #11](https://github.com/bfg10kkk/JK-UFW/pull/11), `try-system.sh` |
+
+### Снимки экрана
+
+| Защита от угроз | Защита от атак | Списки угроз (IoC) |
+|---|---|---|
+| ![](jk-ufw/screenshots/features/threats.png) | ![](jk-ufw/screenshots/features/ddos.png) | ![](jk-ufw/screenshots/features/ioc.png) |
+
+| Экспорт в SIEM | Антивирус и песочница | Отчёт о файле |
+|---|---|---|
+| ![](jk-ufw/screenshots/features/siem.png) | ![](jk-ufw/screenshots/features/antivirus.png) | ![](jk-ufw/screenshots/features/antivirus-report.png) |
+
+| Контроль приложений | Фильтр контента | Блокировка стран |
+|---|---|---|
+| ![](jk-ufw/screenshots/features/appcontrol.png) | ![](jk-ufw/screenshots/features/parental.png) | ![](jk-ufw/screenshots/features/geoblock.png) |
+
+| Защита сайтов (WAF) | Защита почты | Устройства |
+|---|---|---|
+| ![](jk-ufw/screenshots/features/waf.png) | ![](jk-ufw/screenshots/features/mail.png) | ![](jk-ufw/screenshots/features/devices.png) |
+
+| Топология сети | Анализ устройства | Топология: таблица |
+|---|---|---|
+| ![](jk-ufw/screenshots/features/topology.png) | ![](jk-ufw/screenshots/features/topology-host.png) | ![](jk-ufw/screenshots/features/topology-table.png) |
+
+| SD-WAN | VPN | Гостевая сеть |
+|---|---|---|
+| ![](jk-ufw/screenshots/features/sdwan.png) | ![](jk-ufw/screenshots/features/vpn.png) | ![](jk-ufw/screenshots/features/guest.png) |
+
+| Страница входа для гостей | Мастер настройки | Уведомления |
+|---|---|---|
+| ![](jk-ufw/screenshots/features/guest-login.png) | ![](jk-ufw/screenshots/features/setup.png) | ![](jk-ufw/screenshots/features/notify.png) |
+
+| Система › Пользователи | Система › Общие настройки | Интерфейсы › VLAN |
+|---|---|---|
+| ![](jk-ufw/screenshots/system/users.png) | ![](jk-ufw/screenshots/system/general.png) | ![](jk-ufw/screenshots/system/vlan.png) |
 
 ## Установка
 
@@ -78,8 +106,7 @@
 > обновлений отдаёт их только для актуальной версии системы. На старой версии плагин не установится или встанет
 > несовместимый: например, защите почты нужна версия не ниже 26.7.9_3.
 
-Если система версии 26.7 уже стоит, все страницы, мастер и виджеты можно поставить без пересборки образа.
-Под root (консоль, пункт 8 «Shell», или SSH):
+Функции из основной ветки ставятся без пересборки образа одной командой. Под root (консоль, пункт 8 «Shell», или SSH):
 
 ```sh
 fetch -o /tmp/try-all.sh https://raw.githubusercontent.com/bfg10kkk/JK-UFW/stable/26.7/jk-ufw/features/try-all.sh
@@ -87,14 +114,26 @@ sh /tmp/try-all.sh             # поставить всё
 sh /tmp/try-all.sh --remove    # убрать всё
 ```
 
-Каждую функцию можно поставить и отдельно скриптом `jk-ufw/features/try-<имя>.sh` (ids, devices, vpn, geoblock,
-parental, notify, guest, setup). Перед установкой сделайте резервную копию настроек (System › Configuration › Backups).
+Каждую функцию можно поставить и отдельно своим скриптом `jk-ufw/features/try-<имя>.sh` из таблиц выше.
+Перед установкой сделайте резервную копию настроек (System › Configuration › Backups).
 Обновление системы через System › Firmware перезаписывает эти файлы, после него запустите скрипт ещё раз.
 
 ### Поставить функцию из открытого PR
 
-Функции из раздела «Скоро в основной ветке» ставятся из своей ветки: скачайте скрипт из ветки и передайте её имя
-скрипту, тогда и все файлы возьмутся оттуда. Ветку можно посмотреть на странице PR. Например, для SD-WAN (PR #12):
+Функции с номером PR ставятся из своей ветки: скачайте скрипт из ветки и передайте её имя скрипту, тогда и все
+файлы возьмутся оттуда.
+
+| PR | Функция | Ветка | Скрипт |
+|---|---|---|---|
+| #10 | Топология сети | `claude/project-thread-b4dbb1` | `try-topology.sh` |
+| #11 | Единый вид «Системы» и «Интерфейсов» | `claude/project-thread-1tlz62` | `try-system.sh` |
+| #12 | SD-WAN | `claude/project-thread-1h6vej` | `try-sdwan.sh` |
+| #13 | Антивирус и песочница | `claude/project-thread-bvjavq` | `try-av.sh` |
+| #14 | Защита сайтов (WAF) и почты | `claude/project-thread-ikizkr` | `try-waf.sh`, `try-mail.sh` |
+| #15 | Контроль приложений | `claude/project-thread-a8lndj` | `try-appcontrol.sh` |
+| #16 | Защита от атак | `claude/project-thread-2yq4ll` | `try-ddos.sh` |
+
+Например, для SD-WAN:
 
 ```sh
 B=claude/project-thread-1h6vej

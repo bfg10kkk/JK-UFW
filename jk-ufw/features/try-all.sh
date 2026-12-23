@@ -17,7 +17,7 @@ REPO="https://raw.githubusercontent.com/bfg10kkk/JK-UFW"
 BRANCH="${1:-stable/26.7}"
 SRC="$BRANCH"
 [ "$BRANCH" = "--remove" ] && SRC="${2:-stable/26.7}"
-FEATURES="ids devices vpn geoblock parental notify guest setup topology"
+FEATURES="ids devices vpn geoblock parental notify guest setup topology system"
 
 TMP=$(mktemp -d /tmp/jkufw-all.XXXXXX)
 trap 'rm -rf "$TMP"' EXIT
@@ -57,4 +57,5 @@ echo "  Content filter               /ui/jkufw/parental"
 echo "  Telegram notifications       /ui/jkufw/notify"
 echo "  Guest network                /ui/captiveportal/guest"
 echo "  Setup wizard                 /ui/core/initial_setup"
+echo "  System/Interfaces new look   every page under System and Interfaces"
 echo "Dashboard: + Add widget, the jk-ufw widgets are at the top of the list."
